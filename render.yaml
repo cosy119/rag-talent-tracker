@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: rag-talent-tracker
+    runtime: node
+    plan: free
+    region: singapore
+    branch: main
+    buildCommand: npm install --omit=dev
+    startCommand: node server.js
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: 22.22.0
+      - key: NODE_ENV
+        value: production
+      - key: COOKIE_SECURE
+        value: "1"

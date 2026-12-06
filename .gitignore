@@ -1,0 +1,58 @@
+# 运行时数据库
+# demo.sqlite 是「演示基线快照」，随仓库一起发布：容器启动即带完整演示数据，
+# 重启后自动回到基线状态（这是演示场景想要的效果），所以单独放行。
+*.sqlite
+!demo.sqlite
+*.sqlite-shm
+*.sqlite-wal
+demo.sqlite-shm
+demo.sqlite-wal
+
+# 本地测试用的数据库副本（test_*.cjs 每次会复制一份）
+test_*.sqlite
+*_test.sqlite
+
+# 用户上传的凭证图片与知识库文档：与 demo.sqlite 中的记录一一对应，
+# 公网演示需要能打开，故随仓库发布（不要在这里忽略）。
+# data/attachments/
+# data/documents/
+
+# 本地界面截图与审查输出（由 audit.cjs / shot_*.cjs 重新生成）
+界面检查/
+
+# 数据库备份（本地回滚用，体积大且含敏感状态）
+backups/
+
+# 临时与备份文件
+*.bak
+*.tmp
+*.log
+_shot_*.cjs
+*导入前数据备份*.json
+
+# 编辑器与系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 工具工作区
+.workbuddy/
+node_modules/
+
+# 本地测试/探针/截图脚本：只在本地跑回归，不随仓库发布
+_runall.cjs
+audit_*.cjs
+probe_*.cjs
+test_*.cjs
+test-*.js
+shot_*.cjs
+check_forms.cjs
+scan_render.cjs
+edge_probe.cjs
+journey_probe.cjs
+robust_probe.cjs
+模拟数据与测试/
+测试指南.md
+界面与功能审查报告.md
